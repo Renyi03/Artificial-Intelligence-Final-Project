@@ -3469,6 +3469,7 @@ MonoBehaviour:
   - rid: 7422614030280294942
   - rid: 4590478814335468391
   - rid: 4590478837306360454
+  - rid: 4590479263818055874
   m_OriginalGraph: {fileID: -8938550110359300566, guid: be6e8a105ae877041b7aac878f939a70, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -3491,6 +3492,14 @@ MonoBehaviour:
           m_Value1: 9085829563022411574
         Name: DoorPoint
         m_Value: {fileID: 640557457}
+    - rid: 4590479263818055874
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 17277901614473513563
+          m_Value1: 12321710442902301411
+        Name: PicklockDuration
+        m_Value: 5
     - rid: 7422613943478386838
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
