@@ -1,0 +1,32 @@
+using UnityEngine;
+using UnityEditor;
+
+[CustomEditor(typeof(GuardManager))]
+public class GuardManagerEditor : Editor
+{
+    private void OnSceneGUI()
+    {
+        GuardManager guard = (GuardManager)target;
+
+        Color c = Color.green;
+        if (guard.alertStage == AlertStage.Intrigued)
+            c = Color.Lerp(Color.green, Color.red, guard.alertLevel / 100f);
+        else if (guard.alertStage == AlertStage.Alerted)
+            c = Color.red;
+
+        Handles.color = new Color(c.r, c.g, c.b, 0.3f);
+        Handles.DrawSolidDisc(
+            guard.transform.position,
+            guard.transform.up,
+            guard.fov);
+
+        Handles.color = c;
+        guard.fov = Handles.ScaleValueHandle(
+            guard.fov,
+            guard.transform.position + guard.transform.forward * guard.fov,
+            guard.transform.rotation,
+            3,
+            Handles.SphereHandleCap,
+            1);
+    }
+}
