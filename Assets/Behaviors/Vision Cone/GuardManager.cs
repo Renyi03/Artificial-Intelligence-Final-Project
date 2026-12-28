@@ -1,4 +1,13 @@
+using Unity.Behavior;
+using Unity.VisualScripting;
 using UnityEngine;
+
+[BlackboardEnum]
+public enum GuardState
+{
+    Patrol,
+    Chase
+}
 
 public enum AlertStage
 {
@@ -15,31 +24,56 @@ public class GuardManager : MonoBehaviour
     public AlertStage alertStage;
     [Range(0, 100)] public float alertLevel; // 0: peaceful, 100: alerted
 
+    public float loseSightTime = 3f;
+    public GuardState guardState = GuardState.Patrol;
+
+    private BehaviorGraphAgent agent;
+    private float timeWithoutSight;
+
     private void Awake()
     {
         alertStage = AlertStage.Peaceful;
         alertLevel = 0;
-
+        agent = GetComponent<BehaviorGraphAgent>();
     }
 
     private void Update()
     {
-        bool thiefInFOV = false;
-        Collider[] targetsInFOV = Physics.OverlapSphere(transform.position, fov);
-        
-        foreach (Collider c in targetsInFOV)
-        {
-            if (c.CompareTag("Thief"))
-            {
-                float signedAngle = Vector3.Angle(
-                    transform.forward,
-                    c.transform.position - transform.position);
+        GameObject thief = null;
 
-                if (Mathf.Abs(signedAngle) < fovAngle / 2) thiefInFOV = true;
-                break;
-            }
+        foreach (Collider c in Physics.OverlapSphere(transform.position, fov))
+        {
+            if (!c.CompareTag("Thief")) continue;
+
+            float angle = Vector3.Angle(transform.forward, c.transform.position - transform.position);
+            if (angle < fovAngle / 2) thief = c.gameObject;
+            break;
         }
-        UpdateAlertStage(thiefInFOV);
+
+        UpdateAlertStage(thief != null);
+        UpdateGuardState(thief);
+    }
+
+    private void UpdateGuardState(GameObject thief)
+    {
+        if(thief != null)
+        {
+            timeWithoutSight = 0f;
+            agent.SetVariableValue("Thief", thief);
+            SetState(GuardState.Chase);
+        }
+
+        else if(guardState == GuardState.Chase)
+        {
+            timeWithoutSight += Time.deltaTime;
+            if (timeWithoutSight >= loseSightTime) SetState(GuardState.Patrol);
+        }
+    }
+
+    private void SetState(GuardState state)
+    {
+        guardState = state;
+        agent.SetVariableValue("GuardState", state);
     }
 
     private void UpdateAlertStage(bool thiefInFOV)
