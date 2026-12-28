@@ -30,6 +30,10 @@ public class GuardManager : MonoBehaviour
     private BehaviorGraphAgent agent;
     private float timeWithoutSight;
 
+    public float noticeTime = 1f;
+    public float eyeHeight = 0.5f;
+    public LayerMask obstacleMask; // the layer that blocks vision
+
     private void Awake()
     {
         alertStage = AlertStage.Peaceful;
@@ -46,7 +50,12 @@ public class GuardManager : MonoBehaviour
             if (!c.CompareTag("Thief")) continue;
 
             float angle = Vector3.Angle(transform.forward, c.transform.position - transform.position);
-            if (angle < fovAngle / 2) thief = c.gameObject;
+            Vector3 eyes = transform.position + Vector3.up * eyeHeight;
+
+            if (angle < fovAngle / 2 && !Physics.Linecast(eyes, c.bounds.center, obstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                thief = c.gameObject;
+            }
             break;
         }
 
@@ -56,7 +65,7 @@ public class GuardManager : MonoBehaviour
 
     private void UpdateGuardState(GameObject thief)
     {
-        if(thief != null)
+        if(thief != null && (alertStage == AlertStage.Alerted || guardState == GuardState.Chase))
         {
             timeWithoutSight = 0f;
             agent.SetVariableValue("Thief", thief);
@@ -87,13 +96,13 @@ public class GuardManager : MonoBehaviour
             case AlertStage.Intrigued:
                 if (thiefInFOV)
                 {
-                    alertLevel++;
+                    alertLevel = Mathf.Min(alertLevel + 100f / noticeTime * Time.deltaTime, 100f);
                     if (alertLevel >= 100)
                         alertStage = AlertStage.Alerted;
                 }
                 else
                 {
-                    alertLevel--;
+                    alertLevel = Mathf.Max(alertLevel - 100f / noticeTime * Time.deltaTime, 0f);
                     if (alertLevel <= 0)
                         alertStage = AlertStage.Peaceful;
                 }

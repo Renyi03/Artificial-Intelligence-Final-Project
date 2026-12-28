@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 28645149}
   - component: {fileID: 28645148}
   - component: {fileID: 28645147}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2664,7 +2664,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 461529015}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Refuge C
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2947,7 +2947,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 512428010}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Refuge A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3134,7 +3134,7 @@ GameObject:
   - component: {fileID: 570012813}
   - component: {fileID: 570012812}
   - component: {fileID: 570012811}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeC 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3245,7 +3245,7 @@ GameObject:
   - component: {fileID: 593750977}
   - component: {fileID: 593750976}
   - component: {fileID: 593750975}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeB 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3524,7 +3524,7 @@ GameObject:
   - component: {fileID: 647851469}
   - component: {fileID: 647851468}
   - component: {fileID: 647851467}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeC 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3635,7 +3635,7 @@ GameObject:
   - component: {fileID: 651427676}
   - component: {fileID: 651427675}
   - component: {fileID: 651427674}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall Tresure 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3800,7 +3800,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 680472816}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Refuge B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4276,7 +4276,7 @@ GameObject:
   - component: {fileID: 844166765}
   - component: {fileID: 844166764}
   - component: {fileID: 844166763}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall Tresure 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4912,7 +4912,7 @@ GameObject:
   - component: {fileID: 946440173}
   - component: {fileID: 946440172}
   - component: {fileID: 946440171}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeA 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5566,7 +5566,7 @@ GameObject:
   - component: {fileID: 1154500765}
   - component: {fileID: 1154500764}
   - component: {fileID: 1154500763}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeC 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5960,7 +5960,7 @@ GameObject:
   - component: {fileID: 1330794152}
   - component: {fileID: 1330794151}
   - component: {fileID: 1330794150}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeB 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6239,7 +6239,7 @@ GameObject:
   - component: {fileID: 1383167021}
   - component: {fileID: 1383167020}
   - component: {fileID: 1383167019}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall Tresure 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7984,7 +7984,7 @@ GameObject:
   - component: {fileID: 1706160918}
   - component: {fileID: 1706160917}
   - component: {fileID: 1706160916}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeB 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8233,7 +8233,7 @@ GameObject:
   - component: {fileID: 1738426337}
   - component: {fileID: 1738426336}
   - component: {fileID: 1738426335}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeA 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8413,7 +8413,7 @@ GameObject:
   - component: {fileID: 1844059477}
   - component: {fileID: 1844059476}
   - component: {fileID: 1844059475}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall Tresure 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9110,12 +9110,21 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 7422613943478387437
   - rid: 7422613943478387438
+  - rid: 4590479283156680820
   m_OriginalGraph: {fileID: -6986293443004624575, guid: 84bb12833f173cb4ba5517e4219a6f06, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 4590479283156680820
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10156637003615963243
+          m_Value1: 14471475922406596409
+        Name: Thief
+        m_Value: {fileID: 1446993731}
     - rid: 7422613943478387437
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -9154,10 +9163,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a56a25cd49cf3aa438158b6a65341367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardManager
-  fov: 6.1831474
-  fovAngle: 150
+  fov: 22.408998
+  fovAngle: 58
   alertStage: 0
   alertLevel: 0
+  loseSightTime: 3
+  guardState: 0
+  noticeTime: 1
+  eyeHeight: 0.5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1943051276
 GameObject:
   m_ObjectHideFlags: 0
@@ -9281,7 +9297,7 @@ GameObject:
   - component: {fileID: 1950899789}
   - component: {fileID: 1950899788}
   - component: {fileID: 1950899787}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall RefugeA 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10208,7 +10224,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2136614001}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tresure Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
