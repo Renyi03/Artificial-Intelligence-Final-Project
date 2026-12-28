@@ -9155,6 +9155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardManager
   fov: 6.1831474
+  fovAngle: 150
   alertStage: 0
   alertLevel: 0
 --- !u!1 &1943051276

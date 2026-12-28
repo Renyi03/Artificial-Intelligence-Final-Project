@@ -15,9 +15,11 @@ public class GuardManagerEditor : Editor
             c = Color.red;
 
         Handles.color = new Color(c.r, c.g, c.b, 0.3f);
-        Handles.DrawSolidDisc(
+        Handles.DrawSolidArc(
             guard.transform.position,
             guard.transform.up,
+            Quaternion.AngleAxis(-guard.fovAngle / 2f, guard.transform.up) * guard.transform.forward,
+            guard.fovAngle,
             guard.fov);
 
         Handles.color = c;

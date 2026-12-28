@@ -10,6 +10,7 @@ public enum AlertStage
 public class GuardManager : MonoBehaviour
 {
     public float fov;
+    [Range(0, 360)] public float fovAngle; // angle in degrees
 
     public AlertStage alertStage;
     [Range(0, 100)] public float alertLevel; // 0: peaceful, 100: alerted
@@ -26,11 +27,15 @@ public class GuardManager : MonoBehaviour
         bool thiefInFOV = false;
         Collider[] targetsInFOV = Physics.OverlapSphere(transform.position, fov);
         
-        foreach(Collider c in targetsInFOV)
+        foreach (Collider c in targetsInFOV)
         {
-            if(c.CompareTag("Thief"))
+            if (c.CompareTag("Thief"))
             {
-                thiefInFOV = true;
+                float signedAngle = Vector3.Angle(
+                    transform.forward,
+                    c.transform.position - transform.position);
+
+                if (Mathf.Abs(signedAngle) < fovAngle / 2) thiefInFOV = true;
                 break;
             }
         }
