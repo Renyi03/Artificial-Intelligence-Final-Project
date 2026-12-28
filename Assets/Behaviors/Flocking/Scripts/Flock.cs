@@ -37,6 +37,12 @@ public class Flock : MonoBehaviour
     public Color followerColor = Color.white;
     public float wanderRadius = 20f;                     // area the leaders roam in
 
+    [Header("Patrol")]
+    public Transform patrolCenter;       // the object that patrols; empty = this object
+    public float homeRadius = 4f;
+    public float homeWeight = 1f;
+    Vector3 Center => patrolCenter != null ? patrolCenter.position : transform.position;
+
     public List<FlockAgent> Leaders { get; private set; } = new List<FlockAgent>();
     int appliedLeaderCount = -1;
 
@@ -51,10 +57,9 @@ public class Flock : MonoBehaviour
         {
             FlockAgent newAgent = Instantiate(
                 agentPrefab,
-                gameObject.transform.position + Random.insideUnitSphere * startingCount * agentDensity,
-                Quaternion.Euler(Vector3.forward * Random.Range(0f, 360f)),
-                transform
-                );
+                Center + Random.insideUnitSphere * startingCount * agentDensity,
+                Quaternion.Euler(Vector3.forward * Random.Range(0f, 360f))
+                );   // no parent, so moving the Flock object can't drag the agents
             newAgent.name = "Agent" + i;
             agents.Add(newAgent);
         }
@@ -74,11 +79,19 @@ public class Flock : MonoBehaviour
             float speedLimit = agent.IsLeader ? maxSpeed * leaderSpeedMultiplier : maxSpeed;
 
             Vector3 move = b.CalculateMove(agent, context, this) * driveFactor;
-            if (move.sqrMagnitude > speedLimit * speedLimit)
-                move = move.normalized * speedLimit;
+            move += StayNearCenter(agent) * homeWeight * maxSpeed;
+            move = Vector3.ClampMagnitude(move, speedLimit);
 
             agent.Move(move);
         }
+    }
+
+    Vector3 StayNearCenter(FlockAgent agent)
+    {
+        Vector3 toCenter = Center - agent.transform.position;
+        float t = toCenter.magnitude / Mathf.Max(homeRadius, 0.1f);
+        if (t < 0.9f) return Vector3.zero;   // free to flock inside the radius
+        return toCenter.normalized * t * t;  // pulls harder the farther out
     }
 
     List<Transform> GetNearbyObjects(FlockAgent agent)

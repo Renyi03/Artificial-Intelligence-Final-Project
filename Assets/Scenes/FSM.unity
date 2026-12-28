@@ -6290,6 +6290,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1335075098}
   - component: {fileID: 1335075097}
+  - component: {fileID: 1335075099}
   m_Layer: 0
   m_Name: Flock
   m_TagString: Untagged
@@ -6322,6 +6323,9 @@ MonoBehaviour:
   leaderColor: {r: 1, g: 0, b: 0, a: 1}
   followerColor: {r: 1, g: 1, b: 1, a: 1}
   wanderRadius: 20
+  patrolCenter: {fileID: 0}
+  homeRadius: 4
+  homeWeight: 1
 --- !u!4 &1335075098
 Transform:
   m_ObjectHideFlags: 0
@@ -6337,6 +6341,48 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1335075099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335075096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: 3353707211409701999, guid: bc9bf04d86af9b145be43da805c3cccf, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 7422614533219287173
+  - rid: 7422614533219287174
+  m_OriginalGraph: {fileID: 3353707211409701999, guid: bc9bf04d86af9b145be43da805c3cccf, type: 2}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 7422614533219287173
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 1335075096}
+    - rid: 7422614533219287174
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1951179453085487241
+          m_Value1: 10067010389403170231
+        Name: WanderPoints
+        m_Value:
+        - {fileID: 1177664518}
+        - {fileID: 1943051276}
+        - {fileID: 407982143}
+        - {fileID: 491919607}
 --- !u!1001 &1376821005
 PrefabInstance:
   m_ObjectHideFlags: 0
