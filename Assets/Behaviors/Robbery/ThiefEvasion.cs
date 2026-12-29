@@ -25,12 +25,17 @@ public class ThiefEvasion : MonoBehaviour
     {
         guard = seenBy;
         lastSeen = Time.time;
-        if (isEvading) return;
+        
+        if(!isEvading)
+        {
+            isEvading = true;
+            FindSpot();
+            agent.SetVariableValue("EvadeSpot", spot);
+        }
 
-        isEvading = true;
-        FindSpot();
-        agent.SetVariableValue("EvadeSpot", spot);
-        agent.SetVariableValue("currentState", ThiefState.Evading);
+        bool ok = agent.SetVariableValue("State", ThiefState.Evading);
+        agent.GetVariable("State", out BlackboardVariable<ThiefState> current);
+        //Debug.Log($"Seen by {seenBy.name} | set: {ok} | State is now: {current?.Value}");
     }
 
     private void Update()
@@ -41,7 +46,7 @@ public class ThiefEvasion : MonoBehaviour
         {
             isEvading = false;
             agent.GetVariable("HasTreasure", out BlackboardVariable<bool> has);
-            agent.SetVariableValue("currentState", has.Value ? ThiefState.Hiding : ThiefState.Wander);
+            agent.SetVariableValue("State", has.Value ? ThiefState.Hiding : ThiefState.Wander);
         }
 
         else if (Time.time >= nextSearch) FindSpot();

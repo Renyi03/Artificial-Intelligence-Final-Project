@@ -207,13 +207,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a56a25cd49cf3aa438158b6a65341367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardManager
-  fov: 15.57
-  fovAngle: 75
+  fov: 10
+  fovAngle: 60
   alertStage: 0
   alertLevel: 0
-  loseSightTime: 5
+  loseSightTime: 0.2
   guardState: 0
-  noticeTime: 1
+  noticeTime: 0.2
   eyeHeight: 0.5
   obstacleMask:
     serializedVersion: 2

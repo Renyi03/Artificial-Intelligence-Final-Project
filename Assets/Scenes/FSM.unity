@@ -2866,7 +2866,7 @@ Transform:
   m_GameObject: {fileID: 400182526}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -46.10527, y: 0, z: -113.17505}
+  m_LocalPosition: {x: -47.9, y: 0, z: -94.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2994,7 +2994,7 @@ Transform:
   m_GameObject: {fileID: 407982143}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.7, y: -0.36, z: -8.1}
+  m_LocalPosition: {x: -21.2, y: -0.36, z: -26}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3253,6 +3253,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1845926283}
     m_Modifications:
+    - target: {fileID: 2559693253879777091, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+      propertyPath: fov
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2559693253879777091, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+      propertyPath: loseSightTime
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2559693253879777091, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: obstacleMask.m_Bits
       value: 64
@@ -4316,7 +4324,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ed8ebd2b2b4927b48a771d6634a8de3d, type: 2}
+  - {fileID: 2100000, guid: 4545c40eb7a09a847ba6734b05eabe76, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4356,7 +4364,7 @@ Transform:
   m_GameObject: {fileID: 640557457}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -60.91, y: 1.3398395, z: -142.65}
+  m_LocalPosition: {x: -59.41, y: 1.3398395, z: -142.83}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6785,7 +6793,7 @@ Transform:
   m_GameObject: {fileID: 1177664518}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4, y: -0.36, z: 1.7}
+  m_LocalPosition: {x: -2.23, y: -0.36, z: -20.37}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7383,7 +7391,7 @@ Transform:
   m_GameObject: {fileID: 1335075096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.6, y: 3.5, z: -111.35}
+  m_LocalPosition: {x: -13.5, y: 3.5, z: -92.2}
   m_LocalScale: {x: 0.2, y: 0.753882, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7812,6 +7820,7 @@ GameObject:
   - component: {fileID: 1446993732}
   - component: {fileID: 1446993736}
   - component: {fileID: 1446993737}
+  - component: {fileID: 1446993738}
   m_Layer: 0
   m_Name: Thief
   m_TagString: Thief
@@ -7907,7 +7916,7 @@ Transform:
   m_GameObject: {fileID: 1446993731}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -71.65, y: 1, z: -93.3}
+  m_LocalPosition: {x: -61.38, y: 1, z: -124.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8068,6 +8077,24 @@ MonoBehaviour:
           m_Value1: 9085829563022411574
         Name: DoorPoint
         m_Value: {fileID: 640557457}
+--- !u!114 &1446993738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446993731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1278c16c468c374284d334531fdd4cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThiefEvasion
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 64
+  searchRadius: 50
+  safeTime: 3
+  margin: 1.5
 --- !u!4 &1460180353 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4064086369364788, guid: 37dabd90c72b00f42b1516f05b9ae93e, type: 3}
@@ -11181,7 +11208,7 @@ Transform:
   m_GameObject: {fileID: 1943051276}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.8, y: -0.36, z: 3.1}
+  m_LocalPosition: {x: -24.2, y: -0.36, z: -20.3}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
