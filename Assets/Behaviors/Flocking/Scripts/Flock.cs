@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Flock : MonoBehaviour
 {
@@ -41,6 +42,11 @@ public class Flock : MonoBehaviour
     public Transform patrolCenter;       // the object that patrols; empty = this object
     public float homeRadius = 4f;
     public float homeWeight = 1f;
+    [Header("Speed by distance")]
+    public float nearSpeedFactor = 0.6f;  // speed multiplier at the centre
+    public float farSpeedFactor = 2f;     // speed multiplier when far away
+    public float farDistance = 8f;        // distance where the maximum is reached
+    NavMeshPath path;
     Vector3 Center => patrolCenter != null ? patrolCenter.position : transform.position;
 
     public List<FlockAgent> Leaders { get; private set; } = new List<FlockAgent>();
@@ -49,15 +55,20 @@ public class Flock : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        path = new NavMeshPath();
         sqMaxSpeed = maxSpeed * maxSpeed;
         sqNeighborRadius = neighborRadius * neighborRadius;
         sqAvoidanceRadius = sqNeighborRadius * avoidanceRadiusMultiplier * avoidanceRadiusMultiplier;
 
         for (int i = 0; i < startingCount; i++)
         {
+            Vector3 spawn = Center + Random.insideUnitSphere * startingCount * agentDensity;
+            if (!NavMesh.SamplePosition(spawn, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+                continue;   // no NavMesh nearby: skip this agent
+
             FlockAgent newAgent = Instantiate(
                 agentPrefab,
-                Center + Random.insideUnitSphere * startingCount * agentDensity,
+                hit.position,
                 Quaternion.Euler(Vector3.forward * Random.Range(0f, 360f))
                 );   // no parent, so moving the Flock object can't drag the agents
             newAgent.name = "Agent" + i;
@@ -79,8 +90,16 @@ public class Flock : MonoBehaviour
             float speedLimit = agent.IsLeader ? maxSpeed * leaderSpeedMultiplier : maxSpeed;
 
             Vector3 move = b.CalculateMove(agent, context, this) * driveFactor;
+            move.y = 0f;
+            move = Vector3.ClampMagnitude(move, speedLimit);
             move += StayNearCenter(agent) * homeWeight * maxSpeed;
             move = Vector3.ClampMagnitude(move, speedLimit);
+
+            // Progressive speed: slow near the centre, fast when far
+            Vector3 offset = Center - agent.transform.position;
+            offset.y = 0f;
+            float far = Mathf.InverseLerp(0f, farDistance, offset.magnitude);
+            move *= Mathf.Lerp(nearSpeedFactor, farSpeedFactor, far);
 
             agent.Move(move);
         }
@@ -88,10 +107,27 @@ public class Flock : MonoBehaviour
 
     Vector3 StayNearCenter(FlockAgent agent)
     {
-        Vector3 toCenter = Center - agent.transform.position;
-        float t = toCenter.magnitude / Mathf.Max(homeRadius, 0.1f);
-        if (t < 0.9f) return Vector3.zero;   // free to flock inside the radius
-        return toCenter.normalized * t * t;  // pulls harder the farther out
+        if (!NavMesh.SamplePosition(agent.transform.position, out NavMeshHit from, 2f, NavMesh.AllAreas) ||
+            !NavMesh.SamplePosition(Center, out NavMeshHit to, 5f, NavMesh.AllAreas))
+            return Vector3.zero;
+
+        Vector3 offset = to.position - from.position;
+        offset.y = 0f;
+        float t = offset.magnitude / Mathf.Max(homeRadius, 0.1f);
+        bool blocked = NavMesh.Raycast(from.position, to.position, out _, NavMesh.AllAreas);
+        if (!blocked && t < 0.9f) return Vector3.zero;
+
+        Vector3 target = to.position;
+        if (blocked && NavMesh.CalculatePath(from.position, to.position, NavMesh.AllAreas, path)
+            && path.corners.Length > 1)
+        {
+            target = path.corners[1];   // next corner around the obstacle
+            t = Mathf.Max(t, 1f);
+        }
+
+        Vector3 direction = target - from.position;
+        direction.y = 0f;
+        return direction.normalized * t * t;
     }
 
     List<Transform> GetNearbyObjects(FlockAgent agent)

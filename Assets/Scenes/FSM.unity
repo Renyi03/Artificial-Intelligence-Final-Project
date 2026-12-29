@@ -6314,18 +6314,21 @@ MonoBehaviour:
   behavior: {fileID: 11400000, guid: ae4f253430dac234c837a0c53cb37ba4, type: 2}
   startingCount: 9
   driveFactor: 10
-  maxSpeed: 5
+  maxSpeed: 10
   neighborRadius: 1.6
   avoidanceRadiusMultiplier: 0.01
-  leaderCount: 1
+  leaderCount: 0
   leaderBehavior: {fileID: 0}
   leaderSpeedMultiplier: 1.08
   leaderColor: {r: 1, g: 0, b: 0, a: 1}
   followerColor: {r: 1, g: 1, b: 1, a: 1}
   wanderRadius: 20
-  patrolCenter: {fileID: 0}
-  homeRadius: 4
-  homeWeight: 1
+  patrolCenter: {fileID: 1335075098}
+  homeRadius: 1.28
+  homeWeight: 1.5
+  nearSpeedFactor: 0.6
+  farSpeedFactor: 2
+  farDistance: 8
 --- !u!4 &1335075098
 Transform:
   m_ObjectHideFlags: 0
@@ -6353,17 +6356,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: 3353707211409701999, guid: bc9bf04d86af9b145be43da805c3cccf, type: 2}
+  m_Graph: {fileID: -8938550110359300566, guid: b44b4e8204d4ea54eac701f7c1fe6106, type: 2}
   m_BlackboardVariableOverridesList:
-  - rid: 7422614533219287173
-  - rid: 7422614533219287174
-  m_OriginalGraph: {fileID: 3353707211409701999, guid: bc9bf04d86af9b145be43da805c3cccf, type: 2}
+  - rid: 7422614550784246702
+  - rid: 7422614550784246703
+  - rid: 7422614550784246704
+  - rid: 7422614550784246705
+  m_OriginalGraph: {fileID: -8938550110359300566, guid: b44b4e8204d4ea54eac701f7c1fe6106, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 7422614533219287173
+    - rid: 7422614550784246702
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -6371,18 +6376,34 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 1335075096}
-    - rid: 7422614533219287174
+    - rid: 7422614550784246703
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 2881810251969564644
+          m_Value1: 7011981361416671547
+        Name: Thief
+        m_Value: {fileID: 1446993731}
+    - rid: 7422614550784246704
       type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 1951179453085487241
-          m_Value1: 10067010389403170231
-        Name: WanderPoints
+          m_Value0: 17562213216111191969
+          m_Value1: 10891429308889265782
+        Name: Patrol points
         m_Value:
         - {fileID: 1177664518}
         - {fileID: 1943051276}
         - {fileID: 407982143}
         - {fileID: 491919607}
+    - rid: 7422614550784246705
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7758272410482145802
+          m_Value1: 9085829563022411574
+        Name: DoorPoint
+        m_Value: {fileID: 640557457}
 --- !u!1001 &1376821005
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6761,6 +6782,7 @@ MonoBehaviour:
   - rid: 7422614030280294942
   - rid: 7422614528891027983
   - rid: 7422614528891027984
+  - rid: 7422614550784246701
   m_OriginalGraph: {fileID: -8938550110359300566, guid: be6e8a105ae877041b7aac878f939a70, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -6852,6 +6874,14 @@ MonoBehaviour:
           m_Value1: 11332159296418066816
         Name: DoorBlocker
         m_Value: {fileID: 5204397891739877699}
+    - rid: 7422614550784246701
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11095430283193000118
+          m_Value1: 6645009090368566467
+        Name: Flock
+        m_Value: {fileID: 1335075096}
 --- !u!1001 &1464947275
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9798,21 +9828,12 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 7422613943478387437
   - rid: 7422613943478387438
-  - rid: 4590479305314140225
   m_OriginalGraph: {fileID: -6986293443004624575, guid: 84bb12833f173cb4ba5517e4219a6f06, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 4590479305314140225
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 10156637003615963243
-          m_Value1: 14471475922406596409
-        Name: Thief
-        m_Value: {fileID: 1446993731}
     - rid: 7422613943478387437
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
