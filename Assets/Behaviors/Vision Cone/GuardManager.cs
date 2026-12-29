@@ -59,6 +59,8 @@ public class GuardManager : MonoBehaviour
             break;
         }
 
+        if (thief != null && thief.TryGetComponent(out ThiefEvasion evasion)) evasion.Seen(transform);
+
         UpdateAlertStage(thief != null);
         UpdateGuardState(thief);
     }
