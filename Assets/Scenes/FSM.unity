@@ -9658,6 +9658,7 @@ GameObject:
   - component: {fileID: 1936947271}
   - component: {fileID: 1936947275}
   - component: {fileID: 1936947276}
+  - component: {fileID: 1936947277}
   m_Layer: 0
   m_Name: Police
   m_TagString: Untagged
@@ -9797,12 +9798,21 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 7422613943478387437
   - rid: 7422613943478387438
+  - rid: 4590479305314140225
   m_OriginalGraph: {fileID: -6986293443004624575, guid: 84bb12833f173cb4ba5517e4219a6f06, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 4590479305314140225
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10156637003615963243
+          m_Value1: 14471475922406596409
+        Name: Thief
+        m_Value: {fileID: 1446993731}
     - rid: 7422613943478387437
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -9829,6 +9839,29 @@ MonoBehaviour:
         - {fileID: 226285036}
         - {fileID: 1702881722}
         - {fileID: 855051138}
+--- !u!114 &1936947277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936947270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a56a25cd49cf3aa438158b6a65341367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuardManager
+  fov: 6.9947834
+  fovAngle: 83
+  alertStage: 0
+  alertLevel: 0
+  loseSightTime: 3
+  guardState: 0
+  noticeTime: 1
+  eyeHeight: 0.5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &1943051276
 GameObject:
   m_ObjectHideFlags: 0
