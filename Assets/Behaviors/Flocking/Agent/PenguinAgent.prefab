@@ -92,8 +92,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0568b1b02d41bc74fbbb1571582d0432, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlockAgent
-  flutterHeight: 0.6
+  flutterHeight: 2.03
   flutterSpeed: 2
+  flightHeight: 3.5
 --- !u!1001 &3387992617850505723
 PrefabInstance:
   m_ObjectHideFlags: 0

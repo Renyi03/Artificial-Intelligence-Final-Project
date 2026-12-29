@@ -48,10 +48,11 @@ public class Flock : MonoBehaviour
     public float farDistance = 8f;        // distance where the maximum is reached
     NavMeshPath path;
 
-    [Header("Butterfly flight")]
+    [Header("Flight")]
     public float jitterAngle = 70f;                    // max swerve in degrees
     public float jitterFrequency = 1.5f;               // how often they change direction
     [Range(0f, 1f)] public float minSpeedRatio = 0.3f; // never hover completely still
+    [Range(0f, 1f)] public float orbitWeight = 0.5f;
     Vector3 Center => patrolCenter != null ? patrolCenter.position : transform.position;
 
     public List<FlockAgent> Leaders { get; private set; } = new List<FlockAgent>();
@@ -105,6 +106,10 @@ public class Flock : MonoBehaviour
             float pace = Mathf.Max(move.magnitude, speedLimit * minSpeedRatio);
             move = Quaternion.Euler(0f, angle, 0f) * heading * pace;
 
+            Vector3 toCenter = Center - agent.transform.position;
+            toCenter.y = 0f;
+            Vector3 orbit = Vector3.Cross(Vector3.up, toCenter.normalized);
+            move = Vector3.Lerp(move, orbit * speedLimit, orbitWeight);
             move = ReturnToCenter(agent, move, speedLimit);
 
             // Progressive speed: slow near the centre, fast when far
