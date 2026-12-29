@@ -17,14 +17,30 @@ public class FlockAgent : MonoBehaviour
     Renderer rend;
     NavMeshAgent nav;
 
+    [Header("Flight")]
+    public float flutterHeight = 0.6f;    // how high they rise above the normal height
+    public float flutterSpeed = 2f;       // how quickly they go up and down
+    float baseHeight;
+    public float flightHeight = 2f;
+    public float Seed { get; private set; }
+
     // Awake instead of Start so the collider is ready before Flock uses it
     void Awake()
     {
         agentCollider = GetComponent<CapsuleCollider>();
         rend = GetComponentInChildren<Renderer>();
         nav = GetComponent<NavMeshAgent>();
+        Seed = Random.Range(0f, 100f);
+        baseHeight = nav.baseOffset;
         nav.updateRotation = false;   // the flock decides where to face
         nav.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
+    }
+
+    void Update()
+    {
+        // Raises and lowers the whole GameObject while it stays on the NavMesh
+        float flutter = (Mathf.PerlinNoise(Time.time * flutterSpeed, Seed) - 0.5f) * 2f;
+        nav.baseOffset = baseHeight + flightHeight + flutter * flutterHeight;
     }
 
     public void SetLeader(bool isLeader, Color color)

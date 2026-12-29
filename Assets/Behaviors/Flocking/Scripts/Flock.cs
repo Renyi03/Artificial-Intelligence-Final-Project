@@ -47,6 +47,12 @@ public class Flock : MonoBehaviour
     public float farSpeedFactor = 2f;     // speed multiplier when far away
     public float farDistance = 8f;        // distance where the maximum is reached
     NavMeshPath path;
+
+    [Header("Flight")]
+    public float jitterAngle = 70f;                    // max swerve in degrees
+    public float jitterFrequency = 1.5f;               // how often they change direction
+    [Range(0f, 1f)] public float minSpeedRatio = 0.3f; // never hover completely still
+    [Range(0f, 1f)] public float orbitWeight = 0.5f;
     Vector3 Center => patrolCenter != null ? patrolCenter.position : transform.position;
 
     public List<FlockAgent> Leaders { get; private set; } = new List<FlockAgent>();
@@ -62,7 +68,8 @@ public class Flock : MonoBehaviour
 
         for (int i = 0; i < startingCount; i++)
         {
-            Vector3 spawn = Center + Random.insideUnitSphere * startingCount * agentDensity;
+            Vector2 disc = Random.insideUnitCircle;   // spread on the ground plane
+            Vector3 spawn = Center + new Vector3(disc.x, 0f, disc.y) * startingCount * agentDensity;
             if (!NavMesh.SamplePosition(spawn, out NavMeshHit hit, 5f, NavMesh.AllAreas))
                 continue;   // no NavMesh nearby: skip this agent
 
@@ -92,8 +99,18 @@ public class Flock : MonoBehaviour
             Vector3 move = b.CalculateMove(agent, context, this) * driveFactor;
             move.y = 0f;
             move = Vector3.ClampMagnitude(move, speedLimit);
-            move += StayNearCenter(agent) * homeWeight * maxSpeed;
-            move = Vector3.ClampMagnitude(move, speedLimit);
+            // Each agent reads its own noise, so they swerve independently
+            float noise = Mathf.PerlinNoise(agent.Seed, Time.time * jitterFrequency);
+            float angle = Mathf.Clamp(noise * 2f - 1f, -1f, 1f) * jitterAngle;
+            Vector3 heading = move.sqrMagnitude > 0.001f ? move.normalized : agent.transform.forward;
+            float pace = Mathf.Max(move.magnitude, speedLimit * minSpeedRatio);
+            move = Quaternion.Euler(0f, angle, 0f) * heading * pace;
+
+            Vector3 toCenter = Center - agent.transform.position;
+            toCenter.y = 0f;
+            Vector3 orbit = Vector3.Cross(Vector3.up, toCenter.normalized);
+            move = Vector3.Lerp(move, orbit * speedLimit, orbitWeight);
+            move = ReturnToCenter(agent, move, speedLimit);
 
             // Progressive speed: slow near the centre, fast when far
             Vector3 offset = Center - agent.transform.position;
@@ -105,29 +122,39 @@ public class Flock : MonoBehaviour
         }
     }
 
-    Vector3 StayNearCenter(FlockAgent agent)
+    // Blends from pure flocking (inside homeRadius) to pure return (1.5 x homeRadius)
+    Vector3 ReturnToCenter(FlockAgent agent, Vector3 flockMove, float speed)
     {
-        if (!NavMesh.SamplePosition(agent.transform.position, out NavMeshHit from, 2f, NavMesh.AllAreas) ||
-            !NavMesh.SamplePosition(Center, out NavMeshHit to, 5f, NavMesh.AllAreas))
-            return Vector3.zero;
+        Vector3 from = agent.transform.position;
+        Vector3 target = Center;
+        bool blocked = false;
 
-        Vector3 offset = to.position - from.position;
-        offset.y = 0f;
-        float t = offset.magnitude / Mathf.Max(homeRadius, 0.1f);
-        bool blocked = NavMesh.Raycast(from.position, to.position, out _, NavMesh.AllAreas);
-        if (!blocked && t < 0.9f) return Vector3.zero;
+        bool agentFound = NavMesh.SamplePosition(from, out NavMeshHit a, 5f, NavMesh.AllAreas);
+        bool centerFound = NavMesh.SamplePosition(Center, out NavMeshHit c, 20f, NavMesh.AllAreas);
 
-        Vector3 target = to.position;
-        if (blocked && NavMesh.CalculatePath(from.position, to.position, NavMesh.AllAreas, path)
-            && path.corners.Length > 1)
+        if (agentFound && centerFound)
         {
-            target = path.corners[1];   // next corner around the obstacle
-            t = Mathf.Max(t, 1f);
+            target = c.position;
+            from = a.position;
+            if (NavMesh.Raycast(a.position, c.position, out _, NavMesh.AllAreas)
+                && NavMesh.CalculatePath(a.position, c.position, NavMesh.AllAreas, path)
+                && path.corners.Length > 1)
+            {
+                target = path.corners[1];   // next corner around the obstacle
+                blocked = true;
+            }
         }
+        else Debug.LogWarning("Flock: no NavMesh near " + (centerFound ? agent.name : "the patrol center"), this);
 
-        Vector3 direction = target - from.position;
+        Vector3 offset = Center - agent.transform.position;
+        offset.y = 0f;
+        float weight = blocked ? 1f :
+            Mathf.InverseLerp(homeRadius, homeRadius * 1.5f, offset.magnitude) * homeWeight;
+
+        Vector3 direction = target - from;
         direction.y = 0f;
-        return direction.normalized * t * t;
+        Debug.DrawLine(agent.transform.position, target, blocked ? Color.yellow : Color.green);
+        return Vector3.Lerp(flockMove, direction.normalized * speed, weight);
     }
 
     List<Transform> GetNearbyObjects(FlockAgent agent)
