@@ -1772,7 +1772,7 @@ Camera:
   m_ShutterSpeed: 0.005
   m_Aperture: 16
   m_FocusDistance: 10
-  m_FocalLength: 50
+  m_FocalLength: 20.371956
   m_BladeCount: 5
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
@@ -1814,7 +1814,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000042089508, y: -0.7071071, z: 0.70710653, w: -0.0000004395842}
-  m_LocalPosition: {x: -3, y: 95.8, z: -102.9}
+  m_LocalPosition: {x: -26, y: 57.8, z: -116}
   m_LocalScale: {x: 1.0151, y: 1.2206, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4748,7 +4748,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1907268381372536, guid: 7c251b344139b0e409fb265cc2c3efc3, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c251b344139b0e409fb265cc2c3efc3, type: 3}
@@ -5530,7 +5531,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1963831480448766, guid: a07bba0f0f6b70d428d5928a74460267, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a07bba0f0f6b70d428d5928a74460267, type: 3}
@@ -6857,22 +6859,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34d81f1a66ca35144ae9d636e6b68f08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flock
-  agentPrefab: {fileID: 8698189401340921313, guid: a56d336cbad31e14b9fb7ae7b5e68417, type: 3}
+  agentPrefab: {fileID: 2880191867613939185, guid: b43cb7efb1d99f345ab4d9dcb835b1dc, type: 3}
   behavior: {fileID: 11400000, guid: ae4f253430dac234c837a0c53cb37ba4, type: 2}
   startingCount: 9
   driveFactor: 10
   maxSpeed: 5
   neighborRadius: 1.6
-  avoidanceRadiusMultiplier: 0.01
+  avoidanceRadiusMultiplier: 0.5
   leaderCount: 1
   leaderBehavior: {fileID: 0}
   leaderSpeedMultiplier: 1.08
   leaderColor: {r: 1, g: 0, b: 0, a: 1}
   followerColor: {r: 1, g: 1, b: 1, a: 1}
   wanderRadius: 20
-  patrolCenter: {fileID: 0}
-  homeRadius: 4
+  patrolCenter: {fileID: 1335075098}
+  homeRadius: 1
   homeWeight: 1
+  nearSpeedFactor: 0.6
+  farSpeedFactor: 2
+  farDistance: 4
+  jitterAngle: 45
+  jitterFrequency: 1.5
+  minSpeedRatio: 0.3
+  orbitWeight: 0.5
 --- !u!4 &1335075098
 Transform:
   m_ObjectHideFlags: 0
@@ -6900,17 +6909,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: 3353707211409701999, guid: bc9bf04d86af9b145be43da805c3cccf, type: 2}
+  m_Graph: {fileID: -8938550110359300566, guid: b44b4e8204d4ea54eac701f7c1fe6106, type: 2}
   m_BlackboardVariableOverridesList:
-  - rid: 7422614533219287173
-  - rid: 7422614533219287174
-  m_OriginalGraph: {fileID: 3353707211409701999, guid: bc9bf04d86af9b145be43da805c3cccf, type: 2}
+  - rid: 7422614553985548560
+  - rid: 7422614553985548561
+  - rid: 7422614553985548562
+  - rid: 7422614553985548563
+  m_OriginalGraph: {fileID: -8938550110359300566, guid: b44b4e8204d4ea54eac701f7c1fe6106, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 7422614533219287173
+    - rid: 7422614553985548560
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -6918,18 +6929,36 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 1335075096}
-    - rid: 7422614533219287174
+    - rid: 7422614553985548561
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 2881810251969564644
+          m_Value1: 7011981361416671547
+        Name: Thief
+        m_Value: {fileID: 1446993731}
+    - rid: 7422614553985548562
       type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 1951179453085487241
-          m_Value1: 10067010389403170231
-        Name: WanderPoints
+          m_Value0: 17562213216111191969
+          m_Value1: 10891429308889265782
+        Name: Patrol points
         m_Value:
         - {fileID: 1177664518}
         - {fileID: 1943051276}
         - {fileID: 407982143}
         - {fileID: 491919607}
+        - {fileID: 729398859}
+        - {fileID: 1539678089}
+    - rid: 7422614553985548563
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7758272410482145802
+          m_Value1: 9085829563022411574
+        Name: DoorPoint
+        m_Value: {fileID: 640557457}
 --- !u!4 &1335754202 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 321746565ec566f45913d473627f77df, type: 3}
