@@ -33,9 +33,8 @@ public class ThiefEvasion : MonoBehaviour
             agent.SetVariableValue("EvadeSpot", spot);
         }
 
-        bool ok = agent.SetVariableValue("State", ThiefState.Evading);
+        agent.SetVariableValue("State", ThiefState.Evading);
         agent.GetVariable("State", out BlackboardVariable<ThiefState> current);
-        //Debug.Log($"Seen by {seenBy.name} | set: {ok} | State is now: {current?.Value}");
     }
 
     private void Update()
