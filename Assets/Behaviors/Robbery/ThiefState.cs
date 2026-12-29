@@ -8,5 +8,6 @@ public enum ThiefState
 	Wander,
 	Robbery,
 	Hiding,
-	Hidden
+	Hidden,
+	Evading
 }
