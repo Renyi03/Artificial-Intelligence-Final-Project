@@ -1789,7 +1789,7 @@ Transform:
   m_GameObject: {fileID: 313276079}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -61.62, y: 1.6998401, z: -127.07}
+  m_LocalPosition: {x: -57.3, y: 1.6998401, z: -126.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2865,8 +2865,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 400182526}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -46.10527, y: 0, z: -113.17505}
+  m_LocalRotation: {x: -0, y: 0.86602515, z: -0, w: 0.50000054}
+  m_LocalPosition: {x: -75.12, y: 0, z: -72.51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2876,7 +2876,7 @@ Transform:
   - {fileID: 486773388}
   - {fileID: 1848384037}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 120, z: 0}
 --- !u!1001 &403981885
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3344,6 +3344,10 @@ PrefabInstance:
     - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_Name
       value: Guard 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4356,7 +4360,7 @@ Transform:
   m_GameObject: {fileID: 640557457}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -60.91, y: 1.3398395, z: -142.65}
+  m_LocalPosition: {x: -59.99, y: 1.3398395, z: -143.01}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7383,7 +7387,7 @@ Transform:
   m_GameObject: {fileID: 1335075096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.6, y: 3.5, z: -111.35}
+  m_LocalPosition: {x: -86.4, y: 3.5, z: -100.1}
   m_LocalScale: {x: 0.2, y: 0.753882, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7829,10 +7833,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 55
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -7907,7 +7911,7 @@ Transform:
   m_GameObject: {fileID: 1446993731}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -71.65, y: 1, z: -93.3}
+  m_LocalPosition: {x: -55, y: 1, z: -92.78}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8002,7 +8006,7 @@ MonoBehaviour:
           m_Value0: 479809506549292198
           m_Value1: 3929161381450589369
         Name: Police
-        m_Value: {fileID: 1845926282}
+        m_Value: {fileID: 1635802507}
     - rid: 7422613943478387442
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -9380,6 +9384,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 400bf841f2409e84e91fef8bda9509bd, type: 3}
+--- !u!1 &1635802507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+  m_PrefabInstance: {fileID: 4002741584555255756}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1640256721 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 405216939484306448, guid: bfb99cffc6cdd7649a853469e30f5610, type: 3}
@@ -13124,7 +13133,7 @@ PrefabInstance:
       objectReference: {fileID: 855051138}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 15.5
       objectReference: {fileID: 0}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13132,7 +13141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 5.6
       objectReference: {fileID: 0}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13165,6 +13174,10 @@ PrefabInstance:
     - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_Name
       value: Guard 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13240,7 +13253,7 @@ GameObject:
   - component: {fileID: 4670112526282213529}
   - component: {fileID: 325601893}
   - component: {fileID: 5204397891739877700}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Wall_jail._door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
