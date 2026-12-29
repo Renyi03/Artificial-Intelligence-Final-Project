@@ -2,10 +2,8 @@ using System;
 using Unity.Behavior;
 
 [BlackboardEnum]
-public enum State
+public enum FlockState
 {
 	Wander,
-	Robbery,
-	Hiding,
-	Hidden
+	Guide
 }

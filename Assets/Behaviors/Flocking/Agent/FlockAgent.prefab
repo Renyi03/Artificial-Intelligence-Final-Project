@@ -69,6 +69,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 628829385f135ab43a6db9697e04e6db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6386668490284981517}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 628829385f135ab43a6db9697e04e6db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3049385789789146315}
   m_SourcePrefab: {fileID: 100100000, guid: 628829385f135ab43a6db9697e04e6db, type: 3}
 --- !u!1 &2308126617664297139 stripped
 GameObject:
@@ -137,3 +140,25 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!195 &-3049385789789146315
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2308126617664297139}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.008721119
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 0.004144007
+  m_BaseOffset: 0.74
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
