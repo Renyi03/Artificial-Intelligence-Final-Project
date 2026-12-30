@@ -3,14 +3,15 @@ using Unity.Behavior;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
+using System.Collections.Generic;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "CheckPatrol", story: "Manage [Self] [State] according to [Treasure] , [Police] , [Flock] , [knowsFlock] , [ThiefDistanceWithFlock] , and [TreasureDistanceWithPolice]", category: "Action", id: "c21d19d95281c132801e34dd0b899b38")]
+[NodeDescription(name: "CheckPatrol", story: "Manage [Self] [State] according to [Treasure] , [Guards] , [Flock] , [knowsFlock] , [ThiefDistanceWithFlock] , and [TreasureDistanceWithPolice]", category: "Action", id: "c21d19d95281c132801e34dd0b899b38")]
 public partial class ThiefWander : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<GameObject> Treasure;
-    [SerializeReference] public BlackboardVariable<GameObject> Police;
+    [SerializeReference] public BlackboardVariable<List<GameObject>> Guards;
     [SerializeReference] public BlackboardVariable<GameObject> Flock;
     [SerializeReference] public BlackboardVariable<ThiefState> State;
     [SerializeReference] public BlackboardVariable<bool> knowsFlock;
@@ -30,7 +31,7 @@ public partial class ThiefWander : Action
             knowsFlock.Value = true;
         }
 
-        if (knowsFlock.Value && Distance(Treasure.Value, Police.Value) > TreasureDistanceWithPolice.Value)
+        if (knowsFlock.Value && AllGuardsFarFromTreasure())
         {
             State.Value = ThiefState.Guided;
             return Status.Success;
@@ -42,5 +43,15 @@ public partial class ThiefWander : Action
     static float Distance(GameObject a, GameObject b)
     {
         return Vector3.Distance(a.transform.position, b.transform.position);
+    }
+
+    bool AllGuardsFarFromTreasure()
+    {
+        foreach (GameObject guard in Guards.Value)
+        {
+            if (guard != null && Distance(Treasure.Value, guard) <= TreasureDistanceWithPolice.Value)
+                return false;
+        }
+        return true;
     }
 }
