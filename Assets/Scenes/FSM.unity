@@ -3360,7 +3360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7978,7 +7978,6 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 7422613943478386838
   - rid: 7422613943478386839
-  - rid: 7422613943478387439
   - rid: 7422613943478387442
   - rid: 7422614028499550677
   - rid: 7422614029924565354
@@ -7988,12 +7987,33 @@ MonoBehaviour:
   - rid: 7422614553985548571
   - rid: 7422614553985548572
   - rid: 7422614573984514209
+  - rid: 4590479332875961097
+  - rid: 4590479332875961217
   m_OriginalGraph: {fileID: -8938550110359300566, guid: be6e8a105ae877041b7aac878f939a70, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 4590479332875961097
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16768485617036106458
+          m_Value1: 6277283965371502133
+        Name: Guards
+        m_Value:
+        - {fileID: 31400976}
+        - {fileID: 2006800067}
+    - rid: 4590479332875961217
+      type: {class: 'SharedBlackboardVariable`1[[ThiefState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9302783273061316277
+          m_Value1: 11683633029607236269
+        Name: ThiefState
+        m_Value: 0
+        m_SharedVariablesRuntimeAsset: {fileID: 8743539121534750259, guid: 674f1b9823fad0c4b892b6162457b46d, type: 2}
     - rid: 7422613943478386838
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -8023,21 +8043,13 @@ MonoBehaviour:
         - {fileID: 1561631426}
         - {fileID: 1052995164}
         - {fileID: 1963201877}
-    - rid: 7422613943478387439
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 479809506549292198
-          m_Value1: 3929161381450589369
-        Name: Police
-        m_Value: {fileID: 31400976}
     - rid: 7422613943478387442
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 18314947081763895093
           m_Value1: 15474063630309682310
-        Name: Tresure
+        Name: Treasure
         m_Value: {fileID: 1029213486}
     - rid: 7422614028499550677
       type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
@@ -12087,6 +12099,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 400bf841f2409e84e91fef8bda9509bd, type: 3}
+--- !u!1 &2006800067 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+  m_PrefabInstance: {fileID: 426073151}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2017563957
 GameObject:
   m_ObjectHideFlags: 0
