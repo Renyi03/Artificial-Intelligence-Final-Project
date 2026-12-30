@@ -6,6 +6,7 @@ public enum ThiefState
 {
 	Travel,
 	Wander,
+	Guided,
 	Robbery,
 	Hiding,
 	Hidden,

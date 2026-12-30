@@ -153,7 +153,7 @@ public class Flock : MonoBehaviour
 
         Vector3 direction = target - from;
         direction.y = 0f;
-        Debug.DrawLine(agent.transform.position, target, blocked ? Color.yellow : Color.green);
+        //Debug.DrawLine(agent.transform.position, target, blocked ? Color.yellow : Color.green);
         return Vector3.Lerp(flockMove, direction.normalized * speed, weight);
     }
 
