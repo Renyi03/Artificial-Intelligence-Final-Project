@@ -3284,11 +3284,11 @@ PrefabInstance:
     - target: {fileID: 4386323486635358100, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: 'managedReferences[7422613943478387438].m_Value.Array.data[3]'
       value: 
-      objectReference: {fileID: 1958161641}
+      objectReference: {fileID: 1855924732}
     - target: {fileID: 4386323486635358100, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: 'managedReferences[7422613943478387438].m_Value.Array.data[4]'
       value: 
-      objectReference: {fileID: 1855924732}
+      objectReference: {fileID: 1958161641}
     - target: {fileID: 4386323486635358100, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: 'managedReferences[7422613943478387438].m_Value.Array.data[5]'
       value: 
@@ -8092,9 +8092,10 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
-  searchRadius: 50
+  searchRadius: 25
   safeTime: 3
   margin: 1.5
+  minGuardDistance: 5
 --- !u!4 &1460180353 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4064086369364788, guid: 37dabd90c72b00f42b1516f05b9ae93e, type: 3}
