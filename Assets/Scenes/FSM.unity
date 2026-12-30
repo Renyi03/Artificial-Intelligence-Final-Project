@@ -244,6 +244,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bfb99cffc6cdd7649a853469e30f5610, type: 3}
+--- !u!1 &31400976 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+  m_PrefabInstance: {fileID: 4002741584555255756}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &37010402 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 405216939484306448, guid: bfb99cffc6cdd7649a853469e30f5610, type: 3}
@@ -2866,7 +2871,7 @@ Transform:
   m_GameObject: {fileID: 400182526}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -47.9, y: 0, z: -94.7}
+  m_LocalPosition: {x: -114.53, y: 0, z: -125.46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3311,7 +3316,7 @@ PrefabInstance:
       objectReference: {fileID: 855051138}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.497921
+      value: 19.2
       objectReference: {fileID: 0}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3319,7 +3324,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 33.98728
+      value: 17.6
       objectReference: {fileID: 0}
     - target: {fileID: 5389705084884352362, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3352,6 +3357,10 @@ PrefabInstance:
     - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_Name
       value: Guard 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7391,7 +7400,7 @@ Transform:
   m_GameObject: {fileID: 1335075096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.5, y: 3.5, z: -92.2}
+  m_LocalPosition: {x: -80.13, y: 3.5, z: -122.96}
   m_LocalScale: {x: 0.2, y: 0.753882, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7415,6 +7424,7 @@ MonoBehaviour:
   - rid: 7422614553985548561
   - rid: 7422614553985548562
   - rid: 7422614553985548563
+  - rid: 7422614574558609869
   m_OriginalGraph: {fileID: -8938550110359300566, guid: b44b4e8204d4ea54eac701f7c1fe6106, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -7458,6 +7468,14 @@ MonoBehaviour:
           m_Value1: 9085829563022411574
         Name: DoorPoint
         m_Value: {fileID: 640557457}
+    - rid: 7422614574558609869
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3784985514468766881
+          m_Value1: 6116839795735970507
+        Name: DistanceWithThief
+        m_Value: 5
 --- !u!4 &1335754202 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 321746565ec566f45913d473627f77df, type: 3}
@@ -7916,7 +7934,7 @@ Transform:
   m_GameObject: {fileID: 1446993731}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -61.38, y: 1, z: -124.16}
+  m_LocalPosition: {x: -52.68, y: 1, z: -114.63}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7969,6 +7987,7 @@ MonoBehaviour:
   - rid: 7422614553985548570
   - rid: 7422614553985548571
   - rid: 7422614553985548572
+  - rid: 7422614573984514209
   m_OriginalGraph: {fileID: -8938550110359300566, guid: be6e8a105ae877041b7aac878f939a70, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -8011,7 +8030,7 @@ MonoBehaviour:
           m_Value0: 479809506549292198
           m_Value1: 3929161381450589369
         Name: Police
-        m_Value: {fileID: 1845926282}
+        m_Value: {fileID: 31400976}
     - rid: 7422613943478387442
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -8077,6 +8096,14 @@ MonoBehaviour:
           m_Value1: 9085829563022411574
         Name: DoorPoint
         m_Value: {fileID: 640557457}
+    - rid: 7422614573984514209
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12493479951296795456
+          m_Value1: 14140701050901560381
+        Name: ThiefDistanceWithFlock
+        m_Value: 5
 --- !u!114 &1446993738
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8092,7 +8119,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
-  searchRadius: 25
+  searchRadius: 15
   safeTime: 3
   margin: 1.5
   minGuardDistance: 5
@@ -11062,7 +11089,7 @@ GameObject:
   - component: {fileID: 1934490033}
   - component: {fileID: 1934490032}
   - component: {fileID: 1934490035}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Terrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13194,6 +13221,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guard 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13283,7 +13314,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5204397891739877699}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 100000
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
