@@ -18,6 +18,9 @@ public class ThiefEvasion : MonoBehaviour
     private float nextSearch; // time of the next re-check
     private bool isEvading;
 
+    private bool spotIsCover;
+    private float refreshEscape;
+
     private void Awake()
     {
         agent = GetComponent<BehaviorGraphAgent>();
@@ -40,7 +43,7 @@ public class ThiefEvasion : MonoBehaviour
         }
 
         // makes the graph leave its current branch and sets state to "Evading"
-        agent.SetVariableValue("State", ThiefState.Evading);
+        agent.SetVariableValue("ThiefState", ThiefState.Evading);
     }
 
     private void Update()
@@ -52,7 +55,7 @@ public class ThiefEvasion : MonoBehaviour
         {
             isEvading = false;
             agent.GetVariable("HasTreasure", out BlackboardVariable<bool> hasTreasure);
-            agent.SetVariableValue("State", hasTreasure.Value ? ThiefState.Hiding : ThiefState.Wander);
+            agent.SetVariableValue("ThiefState", hasTreasure.Value ? ThiefState.Hiding : ThiefState.Wander);
         }
 
         // otherwise, re-checks the spot 4 times x second
@@ -65,7 +68,10 @@ public class ThiefEvasion : MonoBehaviour
             bool arrived = Vector3.ProjectOnPlane(spot.transform.position - transform.position, Vector3.up).magnitude < 1f;
 
             // Move on if the spot is exposed, or if the thief got there and is still seen
-            if (!IsHidden(spot.transform.position) || (arrived && seenNow)) FindSpot();
+            bool isExposed = spotIsCover && !IsHidden(spot.transform.position);
+            bool isStale = !spotIsCover && Time.time >= refreshEscape;
+
+            if (isExposed || isStale || (arrived && seenNow)) FindSpot();
         }
     }
 
@@ -93,6 +99,7 @@ public class ThiefEvasion : MonoBehaviour
 
                 // discards points with no walkable navmesh
                 if (!NavMesh.SamplePosition(point, out NavMeshHit hit, 2f, NavMesh.AllAreas)) continue;
+                if (Physics.CheckSphere(hit.position + Vector3.up, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore)) continue;
 
                 float distThiefToSpot = Vector3.Distance(transform.position, hit.position);
                 float distGuardToSpot = NearestGuard(hit.position);
@@ -110,6 +117,9 @@ public class ThiefEvasion : MonoBehaviour
             }
         }
 
+        spotIsCover = bestScore < float.MaxValue;
+        refreshEscape = Time.time + 1.5f;
+
         // if nothing safe: run to whichever nearby point is farthest from the guards
         if (bestScore == float.MaxValue)
         {
@@ -120,9 +130,14 @@ public class ThiefEvasion : MonoBehaviour
             {
                 Vector3 point = transform.position + Quaternion.Euler(0, a, 0) * Vector3.forward * 8f;
                 if (!NavMesh.SamplePosition(point, out NavMeshHit hit, 2f, NavMesh.AllAreas)) continue;
+                if (Physics.CheckSphere(hit.position + Vector3.up, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore)) continue;
 
                 float distance = NearestGuard(hit.position);
-                if (distance > farthest) { farthest = distance; best = hit.position; }
+                if (distance > farthest) 
+                { 
+                    farthest = distance; 
+                    best = hit.position; 
+                }
             }
             if (farthest < 0f) return; // if there's no walkable point, keep the old spot
         }
@@ -165,5 +180,13 @@ public class ThiefEvasion : MonoBehaviour
 
         }
         return true;
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!isEvading || spot == null) return;
+        Gizmos.color = spotIsCover ? Color.green : Color.yellow;
+        Gizmos.DrawSphere(spot.transform.position, 0.5f);
+        Gizmos.DrawLine(transform.position, spot.transform.position);
     }
 }

@@ -2019,6 +2019,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2094,7 +2095,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000042089508, y: -0.7071071, z: 0.70710653, w: -0.0000004395842}
-  m_LocalPosition: {x: -26, y: 57.8, z: -116}
+  m_LocalPosition: {x: -52.6, y: 93.6, z: -92.7}
   m_LocalScale: {x: 1.0151, y: 1.2206, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2144,6 +2145,19 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 798f390deca612245bc2698a385d6b6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  thief: {fileID: 1446993735}
 --- !u!1001 &332942508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3626,7 +3640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9454,7 +9468,6 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 7422613943478386838
   - rid: 7422613943478386839
-  - rid: 7422613943478387439
   - rid: 7422613943478387442
   - rid: 7422614028499550677
   - rid: 7422614029924565354
@@ -9464,12 +9477,33 @@ MonoBehaviour:
   - rid: 7422614553985548571
   - rid: 7422614553985548572
   - rid: 7422614573984514209
+  - rid: 4590479332875961097
+  - rid: 4590479332875961217
   m_OriginalGraph: {fileID: -8938550110359300566, guid: be6e8a105ae877041b7aac878f939a70, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 4590479332875961097
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16768485617036106458
+          m_Value1: 6277283965371502133
+        Name: Guards
+        m_Value:
+        - {fileID: 31400976}
+        - {fileID: 2006800067}
+    - rid: 4590479332875961217
+      type: {class: 'SharedBlackboardVariable`1[[ThiefState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9302783273061316277
+          m_Value1: 11683633029607236269
+        Name: ThiefState
+        m_Value: 0
+        m_SharedVariablesRuntimeAsset: {fileID: 8743539121534750259, guid: 674f1b9823fad0c4b892b6162457b46d, type: 2}
     - rid: 7422613943478386838
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -9499,21 +9533,13 @@ MonoBehaviour:
         - {fileID: 1561631426}
         - {fileID: 1052995164}
         - {fileID: 1963201877}
-    - rid: 7422613943478387439
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 479809506549292198
-          m_Value1: 3929161381450589369
-        Name: Police
-        m_Value: {fileID: 31400976}
     - rid: 7422613943478387442
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 18314947081763895093
           m_Value1: 15474063630309682310
-        Name: Tresure
+        Name: Treasure
         m_Value: {fileID: 1029213486}
     - rid: 7422614028499550677
       type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
@@ -13816,6 +13842,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 400bf841f2409e84e91fef8bda9509bd, type: 3}
+--- !u!1 &2006800067 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
+  m_PrefabInstance: {fileID: 426073151}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2017563957
 GameObject:
   m_ObjectHideFlags: 0
