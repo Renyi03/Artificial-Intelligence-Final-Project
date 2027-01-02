@@ -1678,9 +1678,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 277133851}
+  - component: {fileID: 277133852}
   m_Layer: 0
   m_Name: Thief Patrol points
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1713,6 +1714,18 @@ Transform:
   - {fileID: 1963201878}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &277133852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277133850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948fb45330f4b1940b9119b260d0c56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideInPlayMode
 --- !u!4 &290380498 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: db83a7c68275de243b9cdb93c74c7761, type: 3}
@@ -2020,9 +2033,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 313276080}
+  - component: {fileID: 313276081}
   m_Layer: 0
   m_Name: Guard Patrol points
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2052,6 +2066,18 @@ Transform:
   - {fileID: 855051139}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &313276081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313276079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948fb45330f4b1940b9119b260d0c56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideInPlayMode
 --- !u!4 &324642489 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4544157765214884, guid: 7cec8804e22ff6e4592573d5042df101, type: 3}
@@ -3554,9 +3580,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 400182527}
+  - component: {fileID: 400182528}
   m_Layer: 0
   m_Name: Flock Patrol points
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3581,6 +3608,18 @@ Transform:
   - {fileID: 1848384037}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &400182528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400182526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948fb45330f4b1940b9119b260d0c56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideInPlayMode
 --- !u!1 &403660678
 GameObject:
   m_ObjectHideFlags: 0
@@ -3590,9 +3629,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 403660679}
+  - component: {fileID: 403660680}
   m_Layer: 0
   m_Name: Instructor Patrol Points
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3616,6 +3656,18 @@ Transform:
   - {fileID: 1376009329}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &403660680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403660678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948fb45330f4b1940b9119b260d0c56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideInPlayMode
 --- !u!1001 &403981885
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5543,9 +5595,10 @@ GameObject:
   - component: {fileID: 640557460}
   - component: {fileID: 640557459}
   - component: {fileID: 640557458}
+  - component: {fileID: 640557462}
   m_Layer: 0
   m_Name: DoorPoint
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5642,6 +5695,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &640557462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640557457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948fb45330f4b1940b9119b260d0c56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideInPlayMode
 --- !u!1 &660635222 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9076119865228646849, guid: cf82e06dc95070b408475e7ee400c13b, type: 3}
@@ -9198,9 +9263,10 @@ GameObject:
   - component: {fileID: 1110870127}
   - component: {fileID: 1110870126}
   - component: {fileID: 1110870125}
+  - component: {fileID: 1110870128}
   m_Layer: 0
   m_Name: Safe Point
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9297,6 +9363,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1110870123}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1110870128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110870123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948fb45330f4b1940b9119b260d0c56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideInPlayMode
 --- !u!1001 &1143820438
 PrefabInstance:
   m_ObjectHideFlags: 0
