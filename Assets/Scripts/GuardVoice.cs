@@ -11,10 +11,11 @@ public class GuardVoice : MonoBehaviour
 {
     public string voiceId = "";
     public string ollamaModel = "llama3.2";
-    public string ttsModel = "eleven_flash_v2.5";
+    public string ttsModel = "eleven_flash_v2_5";
     public Transform[] landmarks; // empty game objects to determine the obstacles the thief can hide at
     public TMP_Text subtitle; // text of what the guard is saying
     public float cooldown = 8f;
+    public bool useVoice = true;
 
     private AudioSource audioSource;
     private string apiKey;
@@ -93,7 +94,7 @@ public class GuardVoice : MonoBehaviour
             else Debug.LogWarning("Ollama: " + request.error);
         }
 
-        if (!string.IsNullOrEmpty(apiKey) && !string.IsNullOrEmpty(voiceId))
+        if (useVoice && !string.IsNullOrEmpty(apiKey) && !string.IsNullOrEmpty(voiceId))
         {
             string url = "https://api.elevenlabs.io/v1/text-to-speech/" + voiceId;
             var body = new TtsRequest { text = line, model_id = ttsModel };
