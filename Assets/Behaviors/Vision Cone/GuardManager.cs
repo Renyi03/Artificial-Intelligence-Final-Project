@@ -34,6 +34,8 @@ public class GuardManager : MonoBehaviour
     public float eyeHeight = 0.5f;
     public LayerMask obstacleMask; // the layer that blocks vision
 
+    private Vector3 lastSeenPosition;
+
     private void Awake()
     {
         alertStage = AlertStage.Peaceful;
@@ -69,6 +71,7 @@ public class GuardManager : MonoBehaviour
     {
         if(thief != null && (alertStage == AlertStage.Alerted || guardState == GuardState.Chase))
         {
+            lastSeenPosition = thief.transform.position;
             timeWithoutSight = 0f;
             agent.SetVariableValue("Thief", thief);
             SetState(GuardState.Chase);
@@ -83,8 +86,14 @@ public class GuardManager : MonoBehaviour
 
     private void SetState(GuardState state)
     {
+        bool changedState = state != guardState;
         guardState = state;
         agent.SetVariableValue("GuardState", state);
+
+        if(changedState && TryGetComponent(out GuardVoice voice))
+        {
+            voice.Say(state == GuardState.Chase, lastSeenPosition);
+        }
     }
 
     private void UpdateAlertStage(bool thiefInFOV)
